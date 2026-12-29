@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth scroll-pt-28 motion-reduce:scroll-auto">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wildan-Porto</title>
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;700" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/output.css">
 </head>
 <body class="bg-canvas overflow-x-hidden text-ink font-sans">
@@ -16,20 +19,20 @@
 
     <header class="glass sticky top-2 md:top-3 z-40 mx-3 md:mx-auto mt-4 md:mt-10 w-auto md:w-[92%] max-w-275 rounded-2xl md:rounded-full px-4 md:px-6 py-2.5 md:py-3">
         <nav class="flex flex-row items-center justify-between">
-            <h1 class="font-display text-xl tracking-widest">
+            <a href="#" class="font-display text-xl tracking-widest">
                 Wildan<span class="text-primary-soft">.</span>
-            </h1>
-            
-            <ul class="hidden sm:flex flex-row gap-6 list-none justify-baseline text-ink-muted text-sm">
-                <li><a class="inline-block px-3 py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#home">Home</a></li>
-                <li><a class="inline-block px-3 py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#profile">profile</a></li>
-                <li><a class="inline-block px-3 py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#skills">skills</a></li>
-                <li><a class="inline-block px-3 py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#projects">Projects</a></li>
-                <li><a class="inline-block px-3 py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#contactme">Contact me</a></li>
+            </a>
+
+            <ul class="hidden md:flex gap-6">
+                <li><a class="nav-link" href="#home">Home</a></li>
+                <li><a class="nav-link" href="#profile">profile</a></li>
+                <li><a class="nav-link" href="#skills">skills</a></li>
+                <li><a class="nav-link" href="#projects">Projects</a></li>
+                <li><a class="nav-link" href="#contactme">Contact me</a></li>
             </ul>
 
             <!-- hamburger  -->
-            <button id="btn-menu" class="group sm:hidden flex flex-col gap-1 cursor-pointer">
+            <button id="btn-menu" type="button" class="group md:hidden flex flex-col gap-1">
                 <span class="inline-block w-5 h-0.5 rounded-full bg-ink-muted transition-all duration-300 group-[.active]:rotate-45 group-[.active]:translate-y-1.5 "></span>
                 <span class="inline-block w-5 h-0.5 rounded-full bg-ink-muted transition-all duration-300 group-[.active]:scale-0"></span>
                 <span class="inline-block w-5 h-0.5 rounded-full bg-ink-muted transition-all duration-300 group-[.active]:-rotate-45 group-[.active]:-translate-y-1.5"></span>
@@ -38,19 +41,67 @@
         </nav>
     </header>
     <!-- phoneNavbar -->
-    <div id="navphone" class="fixed right-10 top-20 glass rounded-bl-3xl rounded-tl-3xl rounded-br-3xl w-50 py-3 px-1 duration-300 transition-all ease-in-out opacity-0 scale-95 pointer-events-none">
-        <ul class="flex flex-col gap-2 list-none justify-baseline text-ink-muted text-sm text-center">
-            <li><a class="block py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#home">Home</a></li>
-            <li><a class="block py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#profile">profile</a></li>
-            <li><a class="block py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#skills">skills</a></li>
-            <li><a class="block py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#projects">Projects</a></li>
-            <li><a class="block py-2 rounded-full hover:bg-glass-edge  hover:text-white" href="#contactme">Contact me</a></li>
+    <div id="navphone" class="fixed z-50 right-10 top-20 glass rounded-bl-3xl rounded-tl-3xl rounded-br-3xl w-50 py-3 px-1 duration-300 transition-all ease-in-out opacity-0 scale-95 pointer-events-none md:hidden">
+        <ul class="flex flex-col gap-2 text-center">
+            <li><a class="nav-link block" href="#home">Home</a></li>
+            <li><a class="nav-link block" href="#profile">profile</a></li>
+            <li><a class="nav-link block" href="#skills">skills</a></li>
+            <li><a class="nav-link block" href="#projects">Projects</a></li>
+            <li><a class="nav-link block" href="#contactme">Contact me</a></li>
         </ul>
     </div>
 
-    <main class="h-">
+    <main class="relative z-10">
+        <section id="home" class="pt-16 pb-10 md:pt-24">
+            <!-- Lebar dan margin sama dengan header, jadi tepi kiri-kanannya sejajar -->
+            <div class="mx-3 md:mx-auto w-auto md:w-[92%] max-w-275 grid items-center gap-12 md:grid-cols-[1.3fr_0.8fr] md:gap-12">
 
+                <!-- Teks -->
+                <div>
+                    <span class="lbl">Teknik Informatika</span>
+
+                    <h1 class="mt-4 mb-5 font-display font-normal leading-[1.05] tracking-tight text-[clamp(2.9rem,7.6vw,6rem)]">Konsistensi kecil <em class="text-primary">Mengalahkan</em> kebisingan.</h1>
+
+                    <p class="max-w-136 text-lg text-ink-muted">
+                        <strong class="font-medium text-ink">Saya Wildan.</strong>
+                    Mengeksplorasi pengembangan web, visual identitas, dan administrasi digital yang lahir dari kebutuhan nyata di lingkungan.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#projects" class="btn btn-primary">Lihat project</a>
+                        <a href="#contactme" class="btn">Hubungi saya</a>
+                    </div>
+
+                    <p class="mt-5 text-sm text-ink-muted">Portofolio pribadi.</p>
+                </div>
+
+                <!-- Kartu profil -->
+                <figure data-tilt class="tilt relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-glass-edge shadow-[0_24px_50px_-24px_rgb(0_0_0/0.65)] md:mr-0 md:ml-auto">
+                    <img src="assets/images/me.png" alt="Foto Wildan" width="800" height="1000" fetchpriority="high" class="aspect-4/5 w-full object-cover">
+
+                    <!-- Gradasi gelap di bawah supaya teks keterangan terbaca -->
+                    <span class="pointer-events-none absolute inset-0 bg-linear-to-t from-canvas/80 via-transparent to-transparent" aria-hidden="true"></span>
+
+                    <!-- Kilau putih yang mengikuti kursor -->
+                    <span class="tilt-glare pointer-events-none absolute inset-0" aria-hidden="true"></span>
+
+                    <figcaption class="absolute inset-x-3 bottom-3 rounded-2xl border border-glass-edge bg-canvas/55 p-4 backdrop-blur-md">
+                        <h2 class="font-display text-3xl leading-none">Wildan</h2>
+                        <p class="mt-1 text-sm text-ink-muted">Frontend UI/UX</p>
+                        <span class="mt-3 inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/12 px-3 py-1 text-xs font-medium text-primary">
+                            <i class="size-2 rounded-full bg-primary shadow-[0_0_10px_var(--color-primary)] animate-pulse motion-reduce:animate-none"></i>
+                            BUILDER.
+                        </span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="profile"></section>
+        <section id="skills"></section>
+        <section id="projects"></section>
+        <section id="contactme"></section>
     </main>
+
     <script src="assets/js/main.js"></script>
 </body>
 </html>
