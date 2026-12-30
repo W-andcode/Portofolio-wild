@@ -9,6 +9,13 @@
   --color-ink-muted: #adb5b8;
   --color-on-primary: #04201c;
 
+  /* template section profile */
+  --color-term-bg: #0a0a10;
+  --color-term-red: #e5484d;
+  --color-term-amber: #f5a524;
+  --color-term-green: #30a46c;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
   /* Aksen: primer (aqua), sekunder (jingga), tersier (merah muda) */
   --color-primary: #34d8c4;
   --color-primary-soft: #7fe9a8;
@@ -79,6 +86,65 @@
     transition: transform 0.15s ease-out;
     will-change: transform;
   }
+  /* ---- Terminal section profile ---- */
+  .term-key { @apply text-ink-muted; }
+  .term-str { @apply text-primary; }
+  .term-num { @apply text-secondary; }
+  .term-line { transition: opacity 0.2s, translate 0.2s; }
+  .term-line.is-hidden { opacity: 0; translate: 0 4px; }
+  .caret {
+    display: inline-block;
+    width: 0.55ch;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--color-primary);
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  /* ---- Tiga sertifikat 3D ---- */
+  .scene3d { perspective: 1400px; }
+  .scene3d-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(8deg + var(--rx, 0deg))) rotateY(calc(12deg + var(--ry, 0deg)));
+    transition: transform 0.15s ease-out;
+  }
+  .scene3d:not(:hover) .scene3d-inner { transition-duration: 0.7s; }
+
+  .cert3d {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1.414 / 1;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    background: var(--color-term-bg);
+    box-shadow: 0 30px 50px -24px rgb(0 0 0 / 0.8), 0 0 40px -14px var(--c, var(--color-primary));
+    transform: translateZ(var(--z, 0px)) rotateZ(var(--rz, 0deg));
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: bob 7s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  /* Hormati pengaturan "kurangi animasi" */
+@media (prefers-reduced-motion: reduce) {
+  .cert3d, .caret { animation: none; }
+}
+
+  /* Saat kursor di atas visual: semua kartu maju sedikit. Kartu yang disorot maju lebih jauh. */
+  .scene3d:hover .cert3d { transform: translateZ(calc(var(--z, 0px) + 24px)) rotateZ(var(--rz, 0deg)); }
+  .scene3d .cert3d:hover,
+  .scene3d .cert3d:focus-visible {
+    transform: translateZ(calc(var(--z, 0px) + 70px)) rotateZ(var(--rz, 0deg));
+    box-shadow: 0 40px 60px -24px rgb(0 0 0 / 0.9), 0 0 50px -8px var(--c, var(--color-primary));
+  }
+  .cert3d:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+  /* Kartu berhenti mengambang saat kursor ada di visual, supaya target klik tidak bergeser. */
+  .scene3d:hover .cert3d, .cert3d:focus-visible { animation-play-state: paused; }
+
 
 }
 
@@ -111,3 +177,5 @@
 @keyframes drift{
     to{ transform:translate(70px, 50px) scale(1.12); }
 }
+@keyframes caret-blink { 50% { opacity: 0; } }
+@keyframes bob { 50% { translate: 0 -10px; } }
